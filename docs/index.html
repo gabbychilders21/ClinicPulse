@@ -1,0 +1,808 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>ClinicPulse | Operations Intelligence</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: #f4f7f9;
+            color: #182b3a;
+            font-family: -apple-system, BlinkMacSystemFont,
+                         "Segoe UI", sans-serif;
+        }
+
+        header {
+            background: #102e3d;
+            color: white;
+            padding: 32px 6%;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 32px;
+            letter-spacing: -1px;
+        }
+
+        header p { color: #b9d4dc; }
+
+        main {
+            max-width: 1200px;
+            margin: auto;
+            padding: 32px 24px;
+        }
+
+        .eyebrow {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .status {
+            display: inline-block;
+            background: #d9f5e9;
+            color: #176b4a;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit, minmax(210px, 1fr)
+            );
+            gap: 18px;
+            margin: 24px 0;
+        }
+
+        .card, .panel {
+            background: white;
+            border: 1px solid #e1e8ed;
+            border-radius: 12px;
+            padding: 24px;
+        }
+
+        .card span {
+            color: #637786;
+            font-size: 14px;
+        }
+
+        .card h2 {
+            margin: 12px 0 4px;
+            font-size: 34px;
+            letter-spacing: -1px;
+        }
+
+        .panel { margin-bottom: 24px; }
+
+        .panel h2 {
+            margin-top: 0;
+            font-size: 20px;
+        }
+
+        .funnel-row { margin: 20px 0; }
+
+        .funnel-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .track {
+            background: #edf2f5;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .bar {
+            height: 25px;
+            background: #277e83;
+            border-radius: 6px;
+        }
+
+        .insight {
+            background: #fff8e8;
+            border-left: 4px solid #d69e35;
+            padding: 20px;
+            margin: 24px 0;
+            border-radius: 6px;
+            line-height: 1.6;
+        }
+
+        .table-wrap { overflow-x: auto; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 14px 10px;
+            border-bottom: 1px solid #e9eef2;
+        }
+
+        th {
+            color: #637786;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+
+        .priority {
+            padding: 5px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .high {
+            background: #fee4e2;
+            color: #b42318;
+        }
+
+        .medium {
+            background: #fff0cc;
+            color: #92620a;
+        }
+
+        footer {
+            color: #637786;
+            font-size: 13px;
+            line-height: 1.7;
+            padding: 16px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="eyebrow">Operations Intelligence</div>
+        <h1>ClinicPulse</h1>
+        <p>Automated clinic onboarding and engagement monitoring</p>
+    </header>
+
+    <main>
+        <span class="status">Pipeline completed</span>
+        <p>Last generated: December 01, 2026 at 21:43 UTC</p>
+
+        <section class="metrics">
+            <div class="card">
+                <span>Total clinics</span>
+                <h2>120</h2>
+            </div>
+
+            <div class="card">
+                <span>14-day activation</span>
+                <h2>50.0%</h2>
+                <span>
+                    53 of
+                    106 eligible clinics
+                </span>
+            </div>
+
+            <div class="card">
+                <span>At-risk clinics</span>
+                <h2>35</h2>
+            </div>
+
+            <div class="card">
+                <span>Median time to first note</span>
+                <h2>12 days</h2>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Customer onboarding funnel</h2>
+            
+        <div class="funnel-row">
+            <div class="funnel-label">
+                <span>Signup</span>
+                <strong>120 (100.0%)</strong>
+            </div>
+            <div class="track">
+                <div class="bar" style="width:100.0%"></div>
+            </div>
+        </div>
+        
+        <div class="funnel-row">
+            <div class="funnel-label">
+                <span>Account setup</span>
+                <strong>111 (92.5%)</strong>
+            </div>
+            <div class="track">
+                <div class="bar" style="width:92.5%"></div>
+            </div>
+        </div>
+        
+        <div class="funnel-row">
+            <div class="funnel-label">
+                <span>First note</span>
+                <strong>86 (71.7%)</strong>
+            </div>
+            <div class="track">
+                <div class="bar" style="width:71.7%"></div>
+            </div>
+        </div>
+        
+        <div class="funnel-row">
+            <div class="funnel-label">
+                <span>Active usage</span>
+                <strong>75 (62.5%)</strong>
+            </div>
+            <div class="track">
+                <div class="bar" style="width:62.5%"></div>
+            </div>
+        </div>
+        
+
+            <div class="insight">
+                <strong>Primary bottleneck</strong>
+                <p>Account setup to First note</p>
+                <p>
+                    25 clinics have
+                    not progressed to the next stage.
+                    Observed drop-off:
+                    <strong>22.5%</strong>.
+                </p>
+                <strong>Recommended next step:</strong>
+                Investigate customer friction at this transition
+                before prioritizing an intervention.
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>30-day performance trends</h2>
+            <p>
+                Reconstructed historical metrics from
+                the synthetic clinic simulation.
+            </p>
+            
+    <svg viewBox="0 0 920 275" width="100%"
+         role="img" aria-label="30-day performance trends">
+
+        
+        <line x1="60" y1="230" x2="860" y2="230"
+              stroke="#e1e8ed"/>
+        <text x="45" y="234" text-anchor="end"
+              font-size="12" fill="#637786">
+            0%
+        </text>
+        
+        <line x1="60" y1="180" x2="860" y2="180"
+              stroke="#e1e8ed"/>
+        <text x="45" y="184" text-anchor="end"
+              font-size="12" fill="#637786">
+            25%
+        </text>
+        
+        <line x1="60" y1="130" x2="860" y2="130"
+              stroke="#e1e8ed"/>
+        <text x="45" y="134" text-anchor="end"
+              font-size="12" fill="#637786">
+            50%
+        </text>
+        
+        <line x1="60" y1="80" x2="860" y2="80"
+              stroke="#e1e8ed"/>
+        <text x="45" y="84" text-anchor="end"
+              font-size="12" fill="#637786">
+            75%
+        </text>
+        
+        <line x1="60" y1="30" x2="860" y2="30"
+              stroke="#e1e8ed"/>
+        <text x="45" y="34" text-anchor="end"
+              font-size="12" fill="#637786">
+            100%
+        </text>
+        
+
+        <polyline points="60.0,126.2 87.6,126.4 115.2,125.2 142.8,125.2 170.3,128.8 197.9,128.8 225.5,128.8 253.1,128.8 280.7,128.8 308.3,128.8 335.9,130.0 363.4,132.2 391.0,132.2 418.6,132.2 446.2,133.2 473.8,135.2 501.4,136.2 529.0,137.2 556.6,136.2 584.1,134.0 611.7,133.0 639.3,131.0 666.9,132.0 694.5,132.0 722.1,132.0 749.7,132.0 777.2,132.0 804.8,132.0 832.4,130.0 860.0,130.0"
+                  fill="none" stroke="#277e83"
+                  stroke-width="3"
+                  stroke-linejoin="round"/>
+
+        <polyline points="60.0,129.0 87.6,129.0 115.2,125.8 142.8,127.0 170.3,136.2 197.9,136.0 225.5,131.0 253.1,131.0 280.7,133.8 308.3,135.8 335.9,133.8 363.4,128.0 391.0,126.2 418.6,122.4 446.2,120.6 473.8,118.6 501.4,119.8 529.0,120.8 556.6,123.6 584.1,130.0 611.7,132.6 639.3,129.2 666.9,130.0 694.5,124.8 722.1,124.8 749.7,120.6 777.2,116.4 804.8,115.0 832.4,108.4 860.0,105.0"
+                  fill="none" stroke="#64748b"
+                  stroke-width="3"
+                  stroke-linejoin="round"/>
+
+        <text x="60" y="255" font-size="12"
+              fill="#637786">
+            2026-11-02
+        </text>
+
+        <text x="860" y="255" font-size="12"
+              text-anchor="end" fill="#637786">
+            2026-12-01
+        </text>
+    </svg>
+
+    <p style="font-size:14px;">
+        <span style="color:#277e83;">
+            ● 14-day activation
+        </span>
+        &nbsp;&nbsp;
+        <span style="color:#64748b;">
+            ● Active usage
+        </span>
+    </p>
+    
+        </section>
+
+
+        <section class="panel">
+            <h2>Operational intervention queue</h2>
+            <p>
+                35 clinics flagged for follow-up
+                using predefined engagement thresholds.
+            </p>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Clinic</th>
+                            <th>Size</th>
+                            <th>Days since signup</th>
+                            <th>Risk signal</th>
+                            <th>Priority</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+        <tr>
+            <td>CL-0062</td>
+            <td>Medium</td>
+            <td>122</td>
+            <td>No first note within 14 days</td>
+            <td>
+                <span class="priority high">
+                    High
+                </span>
+            </td>
+        </tr>
+        
+        <tr>
+            <td>CL-0103</td>
+            <td>Large</td>
+            <td>121</td>
+            <td>No first note within 14 days</td>
+            <td>
+                <span class="priority high">
+                    High
+                </span>
+            </td>
+        </tr>
+        
+        <tr>
+            <td>CL-0009</td>
+            <td>Medium</td>
+            <td>120</td>
+            <td>No first note within 14 days</td>
+            <td>
+                <span class="priority high">
+                    High
+                </span>
+            </td>
+        </tr>
+        
+        <tr>
+            <td>CL-0108</td>
+            <td>Medium</td>
+            <td>120</td>
+            <td>No first note within 14 days</td>
+            <td>
+                <span class="priority high">
+                    High
+                </span>
+            </td>
+        </tr>
+        
+        <tr>
+            <td>CL-0053</td>
+            <td>Large</td>
+            <td>112</td>
+            <td>No first note within 14 days</td>
+            <td>
+                <span class="priority high">
+                    High
+                </span>
+            </td>
+        </tr>
+        
+        <tr>
+            <td>CL-0106</td>
+            <td>Small</td>
+            <td>107</td>
+            <td>No first note within 14 days</td>
+            <td>
+                <span class="priority high">
+                    High
+                </span>
+            </td>
+        </tr>
+        
+        <tr>
+            <td>CL-0114</td>
+            <td>Medium</td>
+            <td>106</td>
+            <td>No first note within 14 days</td>
+            <td>
+                <span class="priority high">
+                    High
+                </span>
+            </td>
+        </tr>
+        
+        <tr>
+            <td>CL-0095</td>
+            <td>Medium</td>
+            <td>99</td>
+            <td>No first note within 14 days</td>
+            <td>
+                <span class="priority high">
+                    High
+                </span>
+            </td>
+        </tr>
+        
+        <tr>
+            <td>CL-0083</td>
+            <td>Large</td>
+            <td>97</td>
+            <td>No first note within 14 days</td>
+            <td>
+                <span class="priority high">
+                    High
+                </span>
+            </td>
+        </tr>
+        
+        <tr>
+            <td>CL-0076</td>
+            <td>Large</td>
+            <td>94</td>
+            <td>No recent product usage</td>
+            <td>
+                <span class="priority high">
+                    High
+                </span>
+            </td>
+        </tr>
+        
+        <tr>
+            <td>CL-0098</td>
+            <td>Small</td>
+            <td>93</td>
+            <td>No recent product usage</td>
+            <td>
+                <span class="priority high">
+                    High
+                </span>
+            </td>
+        </tr>
+        
+        <tr>
+            <td>CL-0055</td>
+            <td>Large</td>
+            <td>84</td>
+            <td>Account setup incomplete</td>
+            <td>
+                <span class="priority high">
+                    High
+                </span>
+            </td>
+        </tr>
+        
+        <tr>
+            <td>CL-0025</td>
+            <td>Large</td>
+            <td>81</td>
+            <td>No first note within 14 days</td>
+            <td>
+                <span class="priority high">
+                    High
+                </span>
+            </td>
+        </tr>
+        
+        <tr>
+            <td>CL-0088</td>
+            <td>Medium</td>
+            <td>77</td>
+            <td>Account setup incomplete</td>
+            <td>
+                <span class="priority high">
+                    High
+                </span>
+            </td>
+        </tr>
+        
+        <tr>
+            <td>CL-0074</td>
+            <td>Medium</td>
+            <td>74</td>
+            <td>No first note within 14 days</td>
+            <td>
+                <span class="priority high">
+                    High
+                </span>
+            </td>
+        </tr>
+        
+        <tr>
+            <td>CL-0118</td>
+            <td>Small</td>
+            <td>73</td>
+            <td>No recent product usage</td>
+            <td>
+                <span class="priority high">
+                    High
+                </span>
+            </td>
+        </tr>
+        
+        <tr>
+            <td>CL-0019</td>
+            <td>Medium</td>
+            <td>70</td>
+            <td>No first note within 14 days</td>
+            <td>
+                <span class="priority high">
+                    High
+                </span>
+            </td>
+        </tr>
+        
+        <tr>
+            <td>CL-0057</td>
+            <td>Medium</td>
+            <td>65</td>
+            <td>Account setup incomplete</td>
+            <td>
+                <span class="priority high">
+                    High
+                </span>
+            </td>
+        </tr>
+        
+        <tr>
+            <td>CL-0012</td>
+            <td>Large</td>
+            <td>63</td>
+            <td>No first note within 14 days</td>
+            <td>
+                <span class="priority high">
+                    High
+                </span>
+            </td>
+        </tr>
+        
+        <tr>
+            <td>CL-0024</td>
+            <td>Medium</td>
+            <td>56</td>
+            <td>No first note within 14 days</td>
+            <td>
+                <span class="priority high">
+                    High
+                </span>
+            </td>
+        </tr>
+        
+        <tr>
+            <td>CL-0034</td>
+            <td>Large</td>
+            <td>56</td>
+            <td>No first note within 14 days</td>
+            <td>
+                <span class="priority high">
+                    High
+                </span>
+            </td>
+        </tr>
+        
+        <tr>
+            <td>CL-0113</td>
+            <td>Large</td>
+            <td>52</td>
+            <td>No first note within 14 days</td>
+            <td>
+                <span class="priority high">
+                    High
+                </span>
+            </td>
+        </tr>
+        
+        <tr>
+            <td>CL-0110</td>
+            <td>Small</td>
+            <td>48</td>
+            <td>No first note within 14 days</td>
+            <td>
+                <span class="priority high">
+                    High
+                </span>
+            </td>
+        </tr>
+        
+        <tr>
+            <td>CL-0011</td>
+            <td>Large</td>
+            <td>47</td>
+            <td>Account setup incomplete</td>
+            <td>
+                <span class="priority high">
+                    High
+                </span>
+            </td>
+        </tr>
+        
+        <tr>
+            <td>CL-0059</td>
+            <td>Small</td>
+            <td>32</td>
+            <td>Account setup incomplete</td>
+            <td>
+                <span class="priority high">
+                    High
+                </span>
+            </td>
+        </tr>
+        
+        <tr>
+            <td>CL-0070</td>
+            <td>Medium</td>
+            <td>32</td>
+            <td>No first note within 14 days</td>
+            <td>
+                <span class="priority high">
+                    High
+                </span>
+            </td>
+        </tr>
+        
+        <tr>
+            <td>CL-0014</td>
+            <td>Medium</td>
+            <td>30</td>
+            <td>No first note within 14 days</td>
+            <td>
+                <span class="priority high">
+                    High
+                </span>
+            </td>
+        </tr>
+        
+        <tr>
+            <td>CL-0002</td>
+            <td>Medium</td>
+            <td>29</td>
+            <td>No first note within 14 days</td>
+            <td>
+                <span class="priority high">
+                    High
+                </span>
+            </td>
+        </tr>
+        
+        <tr>
+            <td>CL-0081</td>
+            <td>Medium</td>
+            <td>24</td>
+            <td>No recent product usage</td>
+            <td>
+                <span class="priority high">
+                    High
+                </span>
+            </td>
+        </tr>
+        
+        <tr>
+            <td>CL-0006</td>
+            <td>Large</td>
+            <td>23</td>
+            <td>No recent product usage</td>
+            <td>
+                <span class="priority high">
+                    High
+                </span>
+            </td>
+        </tr>
+        
+        <tr>
+            <td>CL-0056</td>
+            <td>Medium</td>
+            <td>8</td>
+            <td>Account setup incomplete</td>
+            <td>
+                <span class="priority high">
+                    High
+                </span>
+            </td>
+        </tr>
+        
+        <tr>
+            <td>CL-0005</td>
+            <td>Small</td>
+            <td>73</td>
+            <td>Low product engagement</td>
+            <td>
+                <span class="priority medium">
+                    Medium
+                </span>
+            </td>
+        </tr>
+        
+        <tr>
+            <td>CL-0119</td>
+            <td>Small</td>
+            <td>42</td>
+            <td>Low product engagement</td>
+            <td>
+                <span class="priority medium">
+                    Medium
+                </span>
+            </td>
+        </tr>
+        
+        <tr>
+            <td>CL-0112</td>
+            <td>Medium</td>
+            <td>39</td>
+            <td>Low product engagement</td>
+            <td>
+                <span class="priority medium">
+                    Medium
+                </span>
+            </td>
+        </tr>
+        
+        <tr>
+            <td>CL-0094</td>
+            <td>Small</td>
+            <td>26</td>
+            <td>Low product engagement</td>
+            <td>
+                <span class="priority medium">
+                    Medium
+                </span>
+            </td>
+        </tr>
+        
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer>
+            <strong>Methodology and disclaimer</strong>
+            <p>
+                ClinicPulse is an independent demonstration
+                using entirely synthetic data. No real patient,
+                employer, or customer information is used.
+            </p>
+            <p>
+                The 14-day activation rate excludes clinics
+                younger than 14 days. Active usage is defined
+                as at least five notes in the previous seven days.
+                Risk thresholds are illustrative assumptions.
+                Funnel drop-offs represent observed progression,
+                not confirmed customer churn.
+            </p>
+        </footer>
+    </main>
+</body>
+</html>
